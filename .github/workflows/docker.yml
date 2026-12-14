@@ -3,6 +3,7 @@
 # Runners documentation: https://docs.github.com/en/actions/reference/runners/github-hosted-runners#supported-runners-and-hardware-resources
 
 name: Build Docker images
+
 on:
   workflow_dispatch:
   release:
@@ -20,7 +21,7 @@ jobs:
       id-token: write # for signing attestations and cache entries with GitHub OIDC
     with:
       output: image
-      push: ${{ github.event_name != 'pull_request' }}
+      push: true
       meta-images: serpapi/scribe
       meta-flavor: |
         latest=true
