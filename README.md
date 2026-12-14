@@ -4,11 +4,14 @@ Scribe is a tool for converting YouTube videos into eBooks that you can read on 
 
 Scribe uses the [YouTube Video API](https://serpapi.com/youtube-video-api) and [YouTube Video Transcript API](https://serpapi.com/youtube-video-transcript) from [SerpApi](https://serpapi.com/) to retrieve video information and transcripts. Alternatively, video information and a lower-quality transcript can be fetched with [yt-dlp](https://github.com/yt-dlp/yt-dlp).
 
-![ByScribeline NPM version](https://img.shields.io/npm/v/serpapi-scribe) ![Scribe download count](https://img.shields.io/npm/d18m/serpapi-scribe)
+![Scribe NPM version](https://img.shields.io/npm/v/serpapi-scribe) ![Scribe NPM download count](https://img.shields.io/npm/d18m/serpapi-scribe?label=npm%20downloads
+) ![Scribe Docker pulls](https://img.shields.io/docker/pulls/serpapi/scribe)
 
 **Features:**
 - Save books as ePub format, ideal for most e-readers and [Send to Kindle](https://www.amazon.com/sendtokindle)
 - Save books as Markdown, HTML, RTF, or TXT format for wider compatibility
+- Works on Windows, macOS, Linux, and Docker Engine
+- Easy setup on NAS and homelab setups with Docker Compose
 - Transcribed text comes directly from YouTube, and is not summarized or modified
 - Chapters from YouTube are saved as book chapters (YouTube's AI-generated chapters are ignored)
 - Timestamp links are added for quickly checking a section in the original video
@@ -71,6 +74,19 @@ npm install -g serpapi-scribe
 
 You can run `scribe --help` to verify Scribe is installed.
 
+### Docker Compose
+
+You can start with the [sample Docker Compose configuration](compose.yaml). The configuration file explains how to add an API key, change the port for the web UI, and set other options.
+
+The process for running the Docker Compose file varies by system. On a typical Windows, macOS, or Linux computer with Docker Compose installed, you would switch to the directory containing the file, and then run the `up` command:
+
+```shell
+cd /path/to/my/scribe/installation
+docker compose up
+```
+
+This requires the configuration to be called `compose.yaml` in the directory.
+
 ## How to use the CLI app
 
 In your system's Terminal application or PowerShell, you can run the help command to see all available options:
@@ -99,9 +115,11 @@ scribe --format epub -o "/Users/bob/Desktop/mybook.epub" "https://youtu.be/gzF7a
 
 See the `--help` for all available options.
 
-## How to host the web app
+## How to use the web app
 
-After [installing the NPM package](#how-to-install-scribe), you can start the web server with the `scribe-web` command, and optionally specify a port:
+If you use the Docker image, the web app is accessible at `http://localhost:80`. The [sample Docker Compose file](compose.yaml) uses port `8000` for external connections, so if you don't change that, it's available at `http://localhost:8000`.
+
+If you use [the NPM package](#how-to-install-scribe), you can start the web server with the `scribe-web` command, and optionally specify a port:
 
 ```shell
 scribe-web --port 8120

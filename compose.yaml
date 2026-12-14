@@ -1,0 +1,16 @@
+# Sample Docker Compose configuration for Scribe
+
+services:
+  scribe:
+    image: docker.io/serpapi/scribe:latest
+    container_name: scribe
+    restart: unless-stopped
+    ports:
+    # Change "8000" to another external port if needed
+     - 8000:80
+    environment:
+      # Get your free API key from here after creating a SerpApi account: https://serpapi.com/manage-api-key
+      SERPAPI_KEY: YOUR_KEY_GOES HERE
+    volumes:
+    # This allows the books to appear in the host file system
+     - ./books:/app/books
