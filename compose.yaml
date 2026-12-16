@@ -1,4 +1,5 @@
 # Sample Docker Compose configuration for Scribe
+# If the yt-dlp engine stops working, restart the container, since it checks for yt-dlp updates during startup
 
 services:
   scribe:

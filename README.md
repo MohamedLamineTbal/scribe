@@ -18,14 +18,14 @@ Scribe uses the [YouTube Video API](https://serpapi.com/youtube-video-api) and [
 
 ## How to install Scribe
 
-Scribe works on Windows, macOS, and Linux, with the Node.js runtime. Besides Node.js, you also need [Pandoc](https://pandoc.org/installing.html) installed, and [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) if you want to use the yt-dlp engine.
+Scribe works on Windows, macOS, and Linux, with the Node.js runtime, and also requires [Pandoc](https://pandoc.org/installing.html) to be installed. The [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) application is only needed if you want to use the yt-dlp engine instead of SerpApi.
 
 ### Windows
 
-Press the `Win + X` keyboard shortcut, and select Windows PowerShell (Admin) or Terminal (Admin). Next, copy the below command that installs Node.js and Pandoc, paste it into the window (Ctrl+V), and press the Enter/Return key:
+Press the `Win + X` keyboard shortcut, and select Windows PowerShell (Admin) or Terminal (Admin). Next, copy the below command to install all dependencies (Node, Pandoc, and yt-dlp), paste it into the window (Ctrl+V), and press the Enter/Return key:
 
 ```ps
-winget install -e --source winget OpenJS.NodeJS.LTS JohnMacFarlane.Pandoc
+winget install -e --source winget OpenJS.NodeJS.LTS JohnMacFarlane.Pandoc yt-dlp.yt-dlp
 ```
 
 Open a new PowerShell Admin window or Terminal tab, then run this command:
@@ -50,7 +50,7 @@ The process for installing Node.js, NPM, and Pandoc varies by distribution. Here
 sudo apt install nodejs npm pandoc
 ```
 
-Then, install Scribe from NPM:
+If you want to use the yt-dlp engine, then [install yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) as well. Finally, install Scribe from NPM:
 
 ```sh
 npm install -g serpapi-scribe
@@ -60,10 +60,10 @@ You can run `scribe --help` to verify Scribe is installed.
 
 ### macOS
 
-Install the [Homebrew package manager](https://brew.sh), then open a new Terminal window/tab and run this command to install Node.js, NPM, and Pandoc:
+Install the [Homebrew package manager](https://brew.sh), then open a new Terminal window/tab and run this command to install Node.js, NPM, Pandoc, and yt-dlp:
 
 ```
-brew install node pandoc
+brew install node pandoc yt-dlp
 ```
 
 Then, install Scribe from NPM:
@@ -76,16 +76,16 @@ You can run `scribe --help` to verify Scribe is installed.
 
 ### Docker Compose
 
-You can start with the [sample Docker Compose configuration](compose.yaml). The configuration file explains how to add an API key, change the port for the web UI, and set other options.
+The Docker image runs Scribe as a web application, with all dependencies already installed. The [sample Docker Compose configuration](compose.yaml) shows how to run it, configure an API key for SerpApi, change the port for the web UI, and set other options.
 
-The process for running the Docker Compose file varies by system. On a typical Windows, macOS, or Linux computer with Docker Compose installed, you would switch to the directory containing the file, and then run the `up` command:
+The process for running the Docker Compose file varies by system. On a typical Windows, macOS, or Linux computer with [Docker Compose installed](https://docs.docker.com/compose/install/), you would switch to the directory containing the file, and then run the `up` command:
 
 ```shell
 cd /path/to/my/scribe/installation
 docker compose up
 ```
 
-This requires the configuration to be called `compose.yaml` in the directory.
+If the yt-dlp engine stops working, stop the container and start it again, which will check for yt-dlp updates during startup.
 
 ## How to use the CLI app
 
@@ -126,3 +126,5 @@ scribe-web --port 8120
 ```
 
 The SerpApi engine requires a [SerpApi API key](https://serpapi.com/manage-api-key) in the `SERPAPI_KEY` environment variable. The yt-dlp engine requires [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) to be installed.
+
+You can access the web app on your network's other devices by replacing `localhost` with the local IP address of the host, such as `192.168.1.200`.
