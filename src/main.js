@@ -333,8 +333,10 @@ export async function getYtdlpTranscript(settings) {
     // Download the subtitles file
     try {
         const response = await fetch(subtitleUrl);
-        if (!response.ok) {
-            throw new Error(`Response status: ${response.status}`);
+        if (response.status === 429) {
+            throw new Error("YouTube is rate-limiting requests for subtitles (error 429). Try again later, or use the SerpApi engine.");
+        } else if (!response.ok) {
+            throw new Error(`Response ${response.status}: ${response?.statusText}`);
         }
         json = await response.json();
     } catch (error) {

@@ -146,7 +146,7 @@ async function saveBook(req) {
         settings = { ...settings, ...videoInfo };
     } catch (e) {
         console.log(`[${videoId}] Error fetching video information:`, e);
-        returnData["error"] = `Error fetching video information: ${e.message}`;
+        returnData["error"] = e.message;
         return returnData;
     }
     // Set file title based on title, creator, and video ID
@@ -162,7 +162,7 @@ async function saveBook(req) {
         }
     } catch (e) {
         console.log(`[${videoId}] Error fetching video transcript:`, e);
-        returnData["error"] = `Error fetching video transcript: ${e.message}`;
+        returnData["error"] = e.message;
         return returnData;
     }
     // Write file
@@ -172,7 +172,7 @@ async function saveBook(req) {
         console.log(`[${videoId}] Saved file: ${savedFilePath}`);
     } catch (e) {
         console.log(`[${videoId}] Error saving file:`, e);
-        returnData["error"] = `Error saving file: ${e.message}`;
+        returnData["error"] = e.message;
         return returnData;
     }
     // Return a success confirmation

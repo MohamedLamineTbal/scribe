@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "test": "mkdir -p test; node src/cli.js 'https://youtu.be/gzF7aHxk4Y4' -f html -l en-GB -e serpapi -o test/serpapi.html; node src/cli.js 'https://youtu.be/gzF7aHxk4Y4' -f html -l en-GB -e ytdlp -o test/ytdlp.html;",
+    "test-web": "node --env-file=.env src/web.js",
     "update-langs": "curl --output './src/serpapi-transcript-languages.json' 'https://serpapi.com/youtube-video-transcript-languages.json'"
   },
   "repository": {
