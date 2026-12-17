@@ -1,19 +1,22 @@
 # Scribe
 
-Scribe is a tool for converting YouTube videos into eBooks that you can read on any device. You can install Scribe as a command-line application or self-hosted web service.
-
-Scribe uses the [YouTube Video API](https://serpapi.com/youtube-video-api) and [YouTube Video Transcript API](https://serpapi.com/youtube-video-transcript) from [SerpApi](https://serpapi.com/) to retrieve video information and transcripts. Alternatively, video information and a lower-quality transcript can be fetched with [yt-dlp](https://github.com/yt-dlp/yt-dlp).
-
 ![Scribe NPM version](https://img.shields.io/npm/v/serpapi-scribe) ![Scribe NPM download count](https://img.shields.io/npm/d18m/serpapi-scribe?label=npm%20downloads
 ) ![Scribe Docker pulls](https://img.shields.io/docker/pulls/serpapi/scribe)
 
-**Features:**
+Scribe is a tool for converting YouTube videos into eBooks that you can read on any device. You can install Scribe as a command-line application or self-hosted web service.
+
+Scribe uses the [YouTube Video API](https://serpapi.com/youtube-video-api) and [YouTube Video Transcript API](https://serpapi.com/youtube-video-transcript) from [SerpApi](https://serpapi.com/) to retrieve video information and transcripts. Alternatively, [yt-dlp](https://github.com/yt-dlp/yt-dlp) can provide lower-quality transcripts with no API required.
+
+![Scribe web UI and terminal CLI](screenshot.png)
+
+## Features
+
 - Save books as ePub format, ideal for most e-readers and [Send to Kindle](https://www.amazon.com/sendtokindle)
 - Save books as Markdown, HTML, RTF, or TXT format for wider compatibility
 - Works on Windows, macOS, Linux, and Docker Engine
 - Easy setup on NAS and homelab setups with Docker Compose
 - Transcribed text comes directly from YouTube, and is not summarized or modified
-- Chapters from YouTube are saved as book chapters (YouTube's AI-generated chapters are ignored)
+- Chapters from YouTube are saved as book chapters, and YouTube's AI-generated chapters are ignored
 - Timestamp links are added for quickly checking a section in the original video
 
 ## How to install Scribe
