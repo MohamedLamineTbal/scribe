@@ -69,7 +69,7 @@ async function main() {
         return;
     }
     // Show help message if requested or missing parameters
-    if (!args.hasOwnProperty("url") || args.hasOwnProperty("help"), args.hasOwnProperty("h")) {
+    if (!args.hasOwnProperty("url") || args.hasOwnProperty("help") || args.hasOwnProperty("h")) {
         showHelp();
         return;
     }
