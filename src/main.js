@@ -348,6 +348,20 @@ export async function getYtdlpTranscript(settings) {
     let thisParagraph = "";
     let thisParagraphStartMs;
     let i = 0;
+    // A paragraph ends at a sentence once it is longer than the minimum. Captions without punctuation have no sentences, so those paragraphs end at any line once they are longer than the maximum
+    const minParagraphLength = 250;
+    const maxParagraphLength = 1000;
+    // Add the current paragraph to the book and start a new one
+    const endParagraph = () => {
+        // For every 5 paragraphs, add a linked timestamp
+        if (i % 5 === 0) {
+            thisParagraph += ` ${convertTimestamp(settings.videoId, thisParagraphStartMs)}`;
+        }
+        bookText += `${thisParagraph}\n\n`;
+        thisParagraph = "";
+        thisParagraphStartMs = null;
+        i++;
+    };
     for (const event of json.events) {
         // 
         // Skip lines without any text strings
@@ -373,23 +387,17 @@ export async function getYtdlpTranscript(settings) {
         if (thisParagraph === "") {
             // This line starts a new paragraph
             thisParagraph = line;
-        } else if (thisParagraph.length > 250 && (line.endsWith(".") || line.endsWith("?"))) {
-            // This line should end the paragraph and start a new one
-            thisParagraph += ` ${line}`;
-            // For every 5 paragraphs, add a linked timestamp
-            if (i % 5 === 0) {
-                thisParagraph += ` ${convertTimestamp(settings.videoId, thisParagraphStartMs)}`;
-            }
-            // Start new paragraph
-            bookText += `${thisParagraph}\n\n`;
-            thisParagraph = "";
-            thisParagraphStartMs = null;
-            i++;
         } else {
+            const endsSentence = /[.?!]$/.test(line);
+            const isUnpunctuated = !/[.?!](\s|$)/.test(thisParagraph);
+            const endsParagraph = (thisParagraph.length > minParagraphLength && endsSentence) || (thisParagraph.length > maxParagraphLength && isUnpunctuated);
             // Add this line to the current paragraph
             thisParagraph += ` ${line}`;
+            if (endsParagraph) endParagraph();
         }
     }
+    // Keep the text after the last full paragraph
+    if (thisParagraph.trim() !== "") endParagraph();
     // Fix duplicate spaces
     bookText = bookText.replaceAll("  ", " ");
     // Add a chapter at the end for the video description
