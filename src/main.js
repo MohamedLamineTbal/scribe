@@ -381,6 +381,8 @@ export async function getYtdlpTranscript(settings) {
         line = line.replaceAll("\n", "");
         // Remove leading line dash from some lines
         line = line.replace(/^\s*-\s*/, "");
+        // Skip lines that are empty or only whitespace, so they can't set the paragraph's start time
+        if (line.trim() === "") continue;
         // Skip lines in the transcript that are only sounds, like "[upbeat music]" or "[laughing]"
         if (isSoundOnly(line)) continue;
         if (thisParagraph === "") {
