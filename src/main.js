@@ -214,7 +214,7 @@ export function getYtdlpVideoInfo(videoId) {
     try {
         const out = execFileSync(
             "yt-dlp",
-            ["-J", "--no-warnings", "--skip-download", videoId],
+            ["-J", "--no-warnings", "--skip-download", "--", videoId],
             { maxBuffer: 256 * 1024 * 1024 }
         );
         result = JSON.parse(out);
