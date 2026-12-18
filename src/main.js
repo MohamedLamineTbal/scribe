@@ -348,9 +348,10 @@ export async function getYtdlpTranscript(settings) {
     let thisParagraph = "";
     let thisParagraphStartMs;
     let i = 0;
-    // A paragraph ends at a sentence once it is longer than the minimum. Captions without punctuation have no sentences, so those paragraphs end at any line once they are longer than the maximum
+    // A paragraph ends at a sentence once it is longer than the minimum. Captions without any punctuation have no sentences, so their paragraphs end at any line once they are longer than the maximum
     const minParagraphLength = 250;
     const maxParagraphLength = 1000;
+    const isUnpunctuated = !json.events.some(event => (event?.segs || []).some(segment => /[.?!](\s|$)/.test(segment?.utf8 || "")));
     // Add the current paragraph to the book and start a new one
     const endParagraph = () => {
         // For every 5 paragraphs, add a linked timestamp
@@ -376,8 +377,6 @@ export async function getYtdlpTranscript(settings) {
             // Add the segment to the line
             line += segment.utf8;
         }
-        // Set this as the paragraph's video start time, if one is not already present
-        if (!thisParagraphStartMs) thisParagraphStartMs = event.tStartMs;
         // Replace line breaks with spaces
         line = line.replaceAll("\n", "");
         // Remove leading line dash from some lines
@@ -385,11 +384,11 @@ export async function getYtdlpTranscript(settings) {
         // Skip lines in the transcript that are only sounds, like "[upbeat music]" or "[laughing]"
         if (isSoundOnly(line)) continue;
         if (thisParagraph === "") {
-            // This line starts a new paragraph
+            // This line starts a new paragraph, so its time is the paragraph's video start time
             thisParagraph = line;
+            thisParagraphStartMs = event.tStartMs;
         } else {
             const endsSentence = /[.?!]$/.test(line);
-            const isUnpunctuated = !/[.?!](\s|$)/.test(thisParagraph);
             const endsParagraph = (thisParagraph.length > minParagraphLength && endsSentence) || (thisParagraph.length > maxParagraphLength && isUnpunctuated);
             // Add this line to the current paragraph
             thisParagraph += ` ${line}`;
