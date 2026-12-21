@@ -18,6 +18,7 @@ Scribe uses the [YouTube Video API](https://serpapi.com/youtube-video-api) and [
 - Transcribed text comes directly from YouTube, and is not summarized or modified
 - Chapters from YouTube are saved as book chapters, and YouTube's AI-generated chapters are ignored
 - Timestamp links are added for quickly checking a section in the original video
+- Available on [NPM](https://www.npmjs.com/package/serpapi-scribe) and [Docker Hub](https://hub.docker.com/repository/docker/serpapi/scribe/)
 
 ## How to install Scribe
 
@@ -31,15 +32,17 @@ Press the `Win + X` keyboard shortcut, and select Windows PowerShell (Admin) or 
 winget install -e --source winget OpenJS.NodeJS.LTS JohnMacFarlane.Pandoc yt-dlp.yt-dlp
 ```
 
-Open a new PowerShell Admin window or Terminal tab, then run this command:
+This will install Node.js, Pandoc, and yt-dlp so you can use all available features.
 
-```sh
+Next, open a new PowerShell Admin window or Terminal tab, then run this command:
+
+```ps
 npm install -g serpapi-scribe
 ```
 
 If you get an error that running scripts is disabled, use this command to allow signed scripts, then try the install command again:
 
-```sh
+```ps
 Set-ExecutionPolicy RemoteSigned
 ```
 
@@ -63,13 +66,13 @@ You can run `scribe --help` to verify Scribe is installed.
 
 ### macOS
 
-Install the [Homebrew package manager](https://brew.sh), then open a new Terminal window/tab and run this command to install Node.js, NPM, Pandoc, and yt-dlp:
+Install the [Homebrew package manager](https://brew.sh), then open a new Terminal window/tab and run this command:
 
-```
+```sh
 brew install node pandoc yt-dlp
 ```
 
-Then, install Scribe from NPM:
+This will install Node.js, Pandoc, and yt-dlp so you can use all available features. Then, install Scribe from NPM:
 
 ```sh
 npm install -g serpapi-scribe
@@ -79,14 +82,31 @@ You can run `scribe --help` to verify Scribe is installed.
 
 ### Docker Compose
 
-The Docker image runs Scribe as a web application, with all dependencies already installed. The [sample Docker Compose configuration](compose.yaml) shows how to run it, configure an API key for SerpApi, change the port for the web UI, and set other options.
+The Docker image runs Scribe as a web application, with all dependencies already installed. If you are already familiar with Docker Compose, see the [sample Docker Compose configuration](compose.yaml).
 
-The process for running the Docker Compose file varies by system. On a typical Windows, macOS, or Linux computer with [Docker Compose installed](https://docs.docker.com/compose/install/), you would switch to the directory containing the file, and then run the `up` command:
+You need [Docker Compose installed](https://docs.docker.com/compose/install/) on your device. On some platforms, Docker Engine only runs while the Docker Desktop application is opened.
 
-```shell
+Create a folder somewhere to store the project, then open a Terminal/PowerShell window in that location. You can do that by running `cd` followed by the path, like this:
+
+```sh
 cd /path/to/my/scribe/installation
+```
+
+Next, save the [Docker Compose configuration](compose.yaml) to the folder as `compose.yaml`, using curl or another tool:
+
+```sh
+curl --output compose.yaml "https://raw.githubusercontent.com/serpapi/scribe/refs/heads/master/compose.yaml"
+```
+
+You can open the `compose.yaml` file in any text editor to see the available options. For example, pasting your own API key in the `SERPAPI_KEY` environment variable is required for the SerpApi engine.
+
+Finally, start the container:
+
+```sh
 docker compose up
 ```
+
+The web UI will be live at `http://localhost:8000` in a web browser. You can access the web app on your network's other devices by replacing `localhost` with the local IP address of the host, such as `192.168.1.200`.
 
 If the yt-dlp engine stops working, stop the container and start it again, which will check for yt-dlp updates during startup.
 
