@@ -106,7 +106,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "epub3", "--metadata", `uuid='${crypto.randomUUID()}'`, "--table-of-contents=true", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } if (settings.outputFormat === "html") {
         // HTML format
@@ -114,7 +114,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "html", "--standalone", "--wrap=none", "--table-of-contents=true", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } else if (settings.outputFormat === "txt") {
         // Plain text format
@@ -122,7 +122,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "plain", "--wrap=none", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } else if (settings.outputFormat === "rtf") {
         // Rich Text Format
@@ -130,7 +130,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "rtf", "--standalone", "--wrap=none", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } else if (settings.outputFormat === "md") {
         // Markdown format, no conversion is needed
@@ -215,7 +215,7 @@ export function getYtdlpVideoInfo(videoId) {
         const out = execFileSync(
             "yt-dlp",
             ["-J", "--no-warnings", "--skip-download", videoId],
-            { maxBuffer: 256 * 1024 * 1024 }
+            { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }
         );
         result = JSON.parse(out);
     } catch {
