@@ -70,6 +70,20 @@ export const youtubeRegex = /^.*(youtu\.be\/|embed\/|shorts\/|\?v=|\&v=)(?<video
 const isSoundOnly = s => /^\s*(\[[^\]]*\]\s*)+$/.test(s);
 
 /**
+ * Sanitizes a string so it is safe to use in filenames across Windows, macOS, and Linux.
+ * @param {string} str The raw string to sanitize.
+ * @returns {string} A safe filename.
+ */
+export function sanitizeFilename(str) {
+    // Replace Windows-reserved characters (< > : " / \ | ? *) and ASCII control characters with a dash
+    let output = str.replace(/[<>:"/\\|?*\x00-\x1f]/g, "-");
+    // Remove trailing dots and spaces, which Windows does not allow in filenames
+    output = output.replace(/[. ]+$/, "");
+    // Trim the whitespace or return a fallback string
+    return output.trim() || "output";
+}
+
+/**
  * Checks if a given command or executable is available to the system.
  * @param {string} command The name of the command to check.
  * @returns {boolean}
@@ -98,7 +112,7 @@ export function checkCmdExists(command) {
  */
 export function saveFile(settings, bookText) {
     let outputFilePath;
-    const defaultFileName = `${settings.videoTitle} ${settings.videoId}`;
+    const defaultFileName = sanitizeFilename(`${settings.videoTitle} ${settings.videoId}`);
     if (settings.outputFormat === "epub") {
         // ePub format
         // This adds a random UUID to prevent issues with Send to Kindle: https://www.amimetic.co.uk/blog/kindle-ready-ebooks-from-markdown
