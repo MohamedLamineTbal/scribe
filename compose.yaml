@@ -12,6 +12,5 @@ services:
     environment:
       # Get your free API key from here after creating a SerpApi account: https://serpapi.com/manage-api-key
       SERPAPI_KEY: YOUR_KEY_GOES HERE
-    volumes:
-    # This allows the books to appear in the host file system
-     - ./books:/app/books
+    # Uncomment the below line (remove the # character) for books to appear in the host file system
+    #volumes: [ "./books:/app/books"]

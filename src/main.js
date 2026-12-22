@@ -70,6 +70,20 @@ export const youtubeRegex = /^.*(youtu\.be\/|embed\/|shorts\/|\?v=|\&v=)(?<video
 const isSoundOnly = s => /^\s*(\[[^\]]*\]\s*)+$/.test(s);
 
 /**
+ * Sanitizes a string so it is safe to use in filenames across Windows, macOS, and Linux.
+ * @param {string} str The raw string to sanitize.
+ * @returns {string} A safe filename.
+ */
+export function sanitizeFilename(str) {
+    // Replace Windows-reserved characters (< > : " / \ | ? *) and ASCII control characters with a dash
+    let output = str.replace(/[<>:"/\\|?*\x00-\x1f]/g, "-");
+    // Remove trailing dots and spaces, which Windows does not allow in filenames
+    output = output.replace(/[. ]+$/, "");
+    // Trim the whitespace or return a fallback string
+    return output.trim() || "output";
+}
+
+/**
  * Checks if a given command or executable is available to the system.
  * @param {string} command The name of the command to check.
  * @returns {boolean}
@@ -98,7 +112,7 @@ export function checkCmdExists(command) {
  */
 export function saveFile(settings, bookText) {
     let outputFilePath;
-    const defaultFileName = `${settings.videoTitle} ${settings.videoId}`;
+    const defaultFileName = sanitizeFilename(`${settings.videoTitle} ${settings.videoId}`);
     if (settings.outputFormat === "epub") {
         // ePub format
         // This adds a random UUID to prevent issues with Send to Kindle: https://www.amimetic.co.uk/blog/kindle-ready-ebooks-from-markdown
@@ -106,7 +120,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "epub3", "--metadata", `uuid='${crypto.randomUUID()}'`, "--table-of-contents=true", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } if (settings.outputFormat === "html") {
         // HTML format
@@ -114,7 +128,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "html", "--standalone", "--wrap=none", "--table-of-contents=true", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } else if (settings.outputFormat === "txt") {
         // Plain text format
@@ -122,7 +136,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "plain", "--wrap=none", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } else if (settings.outputFormat === "rtf") {
         // Rich Text Format
@@ -130,7 +144,7 @@ export function saveFile(settings, bookText) {
         execFileSync(
             "pandoc",
             ["-f", "markdown+yaml_metadata_block", "-t", "rtf", "--standalone", "--wrap=none", "-o", outputFilePath],
-            { input: bookText }
+            { input: bookText, encoding: 'utf8' }
         );
     } else if (settings.outputFormat === "md") {
         // Markdown format, no conversion is needed
@@ -169,8 +183,10 @@ export async function getAccountInfo(apiKey) {
  */
 function createMarkdownHeader(settings) {
     return `---
-title: "${settings.videoTitle}"
-author: "${settings.videoCreator}"
+title: |
+  ${settings.videoTitle}
+author: | 
+  ${settings.videoCreator}
 date: ${settings.videoDate}
 keywords: [${settings?.videoTags ? settings.videoTags.toString() : ""}]
 ---
@@ -216,6 +232,7 @@ export function getYtdlpVideoInfo(videoId) {
             "yt-dlp",
             ["-J", "--no-warnings", "--skip-download", "--", videoId],
             { maxBuffer: 256 * 1024 * 1024 }
+            { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }
         );
         result = JSON.parse(out);
     } catch (error) {
@@ -328,7 +345,9 @@ export async function getYtdlpTranscript(settings) {
 
         const match = list[key]?.find((t) => t.ext === "json3");
         if (match) {
-            subtitleUrl = match.url
+            // Use the creator's captions when they match, and automatic captions only as a fallback
+            subtitleUrl = match.url;
+            break;
         }
     }
     // Download the subtitles file

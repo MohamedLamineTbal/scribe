@@ -7,7 +7,7 @@ import serveStatic from "serve-static";
 import path from 'path';
 import fs from 'fs';
 import { env } from 'node:process';
-import { getArgs, supportedEngines, outputFormats, serpLangs, checkCmdExists, youtubeRegex, getSerpVideoInfo, getYtdlpVideoInfo, getAccountInfo, getSerpTranscript, getYtdlpTranscript, saveFile } from "./main.js";
+import { getArgs, supportedEngines, outputFormats, serpLangs, checkCmdExists, youtubeRegex, getSerpVideoInfo, getYtdlpVideoInfo, getAccountInfo, getSerpTranscript, getYtdlpTranscript, saveFile, sanitizeFilename } from "./main.js";
 
 const publicDir = path.resolve(import.meta.dirname, '../public');
 const booksDir = path.resolve(import.meta.dirname, '../books');
@@ -150,8 +150,8 @@ async function saveBook(req) {
         return returnData;
     }
     // Set file title based on title, creator, and video ID
-    const fileName = `${settings.videoTitle} - ${settings.videoCreator} - ${videoId}.${settings.outputFormat}`;
-    settings.outputPath = path.resolve(booksDir, fileName);
+    const fileBasename = sanitizeFilename(settings.videoTitle + " - " + settings.videoCreator + " - " + videoId);
+    settings.outputPath = path.resolve(booksDir, `${fileBasename}.${settings.outputFormat}`);
     // Get video transcript with the requested engine
     console.log(`[${videoId}] Fetching video transcript...`);
     try {

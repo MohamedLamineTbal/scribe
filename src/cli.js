@@ -118,7 +118,7 @@ async function main() {
             process.exit(1);
         }
     }
-    // Set default output directory, with override if specified
+    // Set default output location, with override if specified
     settings.currentDir = path.resolve(process.cwd());
     if (args.hasOwnProperty("output") || args.hasOwnProperty("o")) {
         const chosenPath = args?.output || args?.o;
