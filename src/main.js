@@ -183,8 +183,10 @@ export async function getAccountInfo(apiKey) {
  */
 function createMarkdownHeader(settings) {
     return `---
-title: "${settings.videoTitle}"
-author: "${settings.videoCreator}"
+title: |
+  ${settings.videoTitle}
+author: | 
+  ${settings.videoCreator}
 date: ${settings.videoDate}
 keywords: [${settings?.videoTags ? settings.videoTags.toString() : ""}]
 ---
